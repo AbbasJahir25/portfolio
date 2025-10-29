@@ -73,6 +73,7 @@ export class AppComponent implements OnInit, OnDestroy{
   }
 
   onSplashAnimationCompleted(): void {
+    console.log('[AppComponent] onSplashAnimationCompleted called, showing app content');
     this.appContentVisible = true;
     
     // Inicializar Lenis después de que el contenido sea visible

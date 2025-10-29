@@ -1,6 +1,5 @@
 import { Component, ElementRef, ViewChild, OnInit, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import lottie from 'lottie-web';
 
 @Component({
   selector: 'app-splash-screen',
@@ -15,10 +14,10 @@ export class SplashScreenComponent implements OnInit, OnDestroy {
   isHidden = false;
   loadingText = 'Loading...';
   
-  private lottieAnimation: any;
-  private minimumLoadingTime = 1800;
+  private minimumLoadingTime = 1000; // Reduced loading time
   private startTime = Date.now();
   private splashTimeout?: number;
+  private fallbackTimeout?: number;
 
   constructor(private translate: TranslateService) {}
 
@@ -26,14 +25,20 @@ export class SplashScreenComponent implements OnInit, OnDestroy {
     this.setupTranslations();
     this.initLottieAnimation();
     this.startSplashTimer();
+
+    // Fallback in case something goes wrong
+    this.fallbackTimeout = window.setTimeout(() => {
+      console.log('Forcing splash screen hide due to timeout');
+      this.hideSplashScreen();
+    }, 5000); // Force hide after 5 seconds
   }
 
   ngOnDestroy(): void {
-    if (this.lottieAnimation) {
-      this.lottieAnimation.destroy();
-    }
     if (this.splashTimeout) {
       clearTimeout(this.splashTimeout);
+    }
+    if (this.fallbackTimeout) {
+      clearTimeout(this.fallbackTimeout);
     }
   }
 
@@ -45,40 +50,54 @@ export class SplashScreenComponent implements OnInit, OnDestroy {
 
   private initLottieAnimation(): void {
     try {
-      this.lottieAnimation = lottie.loadAnimation({
-        container: this.lottieContainer.nativeElement,
-        renderer: 'svg',
-        loop: true,
-        autoplay: true,
-        path: 'assets/lotties/loader.json'
-      });
-
-      this.lottieAnimation.addEventListener('error', (error: any) => {
-        console.warn('Lottie animation error:', error);
-      });
+      // Create a simple loading spinner with CSS instead of Lottie
+      const spinner = document.createElement('div');
+      spinner.style.width = '40px';
+      spinner.style.height = '40px';
+      spinner.style.border = '4px solid #f3f3f3';
+      spinner.style.borderTop = '4px solid #64ffda';
+      spinner.style.borderRadius = '50%';
+      spinner.style.animation = 'spin 1s linear infinite';
+      
+      // Add keyframe animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `;
+      document.head.appendChild(style);
+      
+      // Clear container and add spinner
+      this.lottieContainer.nativeElement.innerHTML = '';
+      this.lottieContainer.nativeElement.appendChild(spinner);
+      
     } catch (error) {
-      console.warn('Error initializing Lottie animation:', error);
+      console.warn('Error initializing loading animation:', error);
+      // Even if animation fails, ensure splash screen will hide
+      setTimeout(() => this.startSplashTimer(), 1000);
     }
   }
 
   private startSplashTimer(): void {
-    // Esperar tiempo mínimo y luego verificar si podemos ocultar el splash
+    // Wait minimum time and then check if we can hide the splash
     this.splashTimeout = window.setTimeout(() => {
       this.checkIfReadyToHide();
     }, this.minimumLoadingTime);
   }
 
   private checkIfReadyToHide(): void {
-    // Verificar si el DOM está completamente cargado
+    // Check if DOM is fully loaded
     if (document.readyState === 'complete') {
       this.hideSplashScreen();
     } else {
-      // Si no está completo, esperar un poco más
+      // If not complete, wait a bit more
       window.addEventListener('load', () => {
         this.hideSplashScreen();
       }, { once: true });
       
-      // Fallback después de 2 segundos adicionales
+      // Fallback after 2 seconds
       setTimeout(() => {
         this.hideSplashScreen();
       }, 2000);
@@ -86,13 +105,14 @@ export class SplashScreenComponent implements OnInit, OnDestroy {
   }
 
   private hideSplashScreen(): void {
-    if (this.isHidden) return; // Evitar múltiples llamadas
+    if (this.isHidden) return; // Avoid multiple calls
     
     this.isHidden = true;
-    
-    // Emitir evento después de que la animación de salida termine
+    console.log('[SplashScreen] Hiding splash screen and emitting animationCompleted');
+    // Emit event after exit animation ends
     setTimeout(() => {
       this.animationCompleted.emit();
-    }, 800); // Coincide con la duración de la transición CSS
+      console.log('[SplashScreen] animationCompleted emitted');
+    }, 800); // Match CSS transition duration
   }
 }
