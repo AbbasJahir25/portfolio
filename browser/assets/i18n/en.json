@@ -1,0 +1,148 @@
+{
+  "Header.Item1": "About Me",
+  "Header.Item2": "Experience",
+  "Header.Item3": "Projects",
+  "Header.Item4": "Contact",
+  "Header.cvBtn": "Resume",
+  "Header.cvName": "cv.pdf",
+  "Loading": "Loading...",
+
+  "Banner.Pretitle": "Hello! My name is",
+  "Banner.Description": "I have <span class='underline'>10+ years of experience</span> in mobile application development with <span class='underline'>5.5+ years of Flutter</span> expertise. Expert in building scalable, secure, and high-performance cross-platform apps with <span class='underline'>Flutter</span>, <span class='underline'>React Native</span>, and <span class='underline'>Firebase</span>, following Clean Architecture principles.",
+  "Banner.ActionBtn": "Say Hi",
+
+  "AboutMe.Title": "About Me",
+  "AboutMe.Paragraphs": [
+    "With <span class='underline'>10+ years in mobile development</span> and <span class='underline'>5.5+ years of Flutter expertise</span>, I specialize in building scalable, secure, and high-performance cross-platform applications. My experience spans across <span class='underline'>Flutter</span>, <span class='underline'>React Native</span>, and native mobile development.",
+    "I excel in implementing Clean Architecture principles, optimizing app performance, and ensuring excellent user experiences across both iOS and Android platforms.",
+    "Currently expanding my expertise into React Native while maintaining strong proficiency in Flutter development and Firebase integration.",
+    "My technical toolkit includes the following technologies and skills:"
+  ],
+
+  "Experience.Title": "Experience",
+  "Experience.Jobs": [
+    {
+      "Tab": "Agropreneurs",
+      "Title": "Senior Software Developer",
+      "Date": "March 2025 - Present",
+      "Description": [
+        "Developed robust UI for high-performance Flutter apps with clean, maintainable code",
+        "Improved app performance and UI responsiveness across major versions",
+        "Provided production support and handled server-related debugging with backend teams",
+        "Generated weekly and monthly status reports and engaged with clients directly"
+      ]
+    },
+    {
+      "Tab": "Brainium",
+      "Title": "Senior Associate",
+      "Date": "June 2022 - March 2025",
+      "Description": [
+        "Developed robust UI for high-performance Flutter apps with clean, maintainable code",
+        "Improved app performance and UI responsiveness across major versions",
+        "Provided production support and handled server-related debugging with backend teams",
+        "Generated weekly and monthly status reports and engaged with clients directly"
+      ]
+    },
+    {
+      "Tab": "Webmaddy",
+      "Title": "Front End & Mobile App Developer",
+      "Date": "June 2020 - May 2022",
+      "Description": [
+        "Developed cross-platform applications using Flutter & Dart",
+        "Integrated Firebase for real-time data sync and user authentication",
+        "Worked in Agile environment and version-controlled projects with Git"
+      ]
+    },
+    {
+      "Tab": "Pixibit",
+      "Title": "Mobile Application Developer",
+      "Date": "January 2019 - May 2020",
+      "Description": [
+        "Designed and built social and service-based mobile apps",
+        "Handled complete app lifecycle from UI to Play Store submission",
+        "Actively contributed in team code reviews and development strategy"
+      ]
+    },
+    {
+      "Tab": "Cattlefield",
+      "Title": "Junior Mobile Developer",
+      "Date": "June 2016 - December 2018",
+      "Description": [
+        "Developed Android & iOS apps with native tools",
+        "Implemented new features and performed code optimization",
+        "Collaborated in agile teams and participated in product testing and deployment"
+      ]
+    }
+  ],
+
+  "FeatureProjects.Title": "My Projects",
+  "FeatureProjects.Label": "Highlighted Project",
+  "FeatureProjects.Projects": [
+    {
+      "Title": "Xturra App",
+      "Description": "Digital transportation marketplace connecting users with trucking and logistics services. Built with <span class='underline'>Flutter</span> and <span class='underline'>Clean Architecture</span>. Features include freight booking, supply chain management, and comprehensive logistics solutions.",
+      "link": "https://play.google.com/store/apps/details?id=com.xturra.client",
+      "Technologies": ["Flutter", "Clean Architecture", "Firebase", "Google Cloud"]
+    },
+    {
+      "Title": "CAMIO Transport App",
+      "Description": "Digital freight marketplace that connects shippers with carriers in the MENA region. Built with <span class='underline'>Flutter</span>. Features include customizable pricing, route planning, and real-time tracking. Carriers can set their own prices and pick-up times.",
+      "link": "https://play.google.com/store/apps/details?id=com.camio.camioapp",
+      "Technologies": ["Flutter", "Clean Architecture", "Firebase", "REST APIs"]
+    },
+    {
+      "Title": "ProTech Car Service App",
+      "Description": "End-to-end mobile ecosystem for vehicle servicing with multiple role-based apps (Customer, Mechanic, Tow Truck Driver). Built with <span class='underline'>Flutter</span> and <span class='underline'>Firebase</span>, following <span class='underline'>Clean Architecture</span> principles.",
+      "link": "https://play.google.com/store/apps/details?id=com.xturra.partner",
+      "Technologies": ["Flutter", "Firebase", "Clean Architecture"]
+    },
+    {
+      "Title": "One Piece A Day",
+      "Description": "Built a non-profit app promoting daily environmental responsibility with user-generated images and secure backend. Features cloud integration for image uploads and Firebase-based authentication.",
+      "link": "https://play.google.com/store/apps/details?id=com.ionicframework.myapp595501",
+      "Technologies": ["Flutter", "MongoDB", "Google Cloud", "Firebase"]
+    },
+    {
+      "Title": "Outdoor Footprint Tracker",
+      "Description": "Eco-app to help users track carbon footprint from food and travel habits. Used form inputs, calculations, and backend API logic to return carbon metrics. Features responsive and optimized UI with light/dark themes.",
+      "link": "https://apps.apple.com/us/app/outdoor-footprint/id6453234355",
+      "Technologies": ["Flutter", "Dart", "Android Studio"]
+    },
+    {
+      "Title": "Cartella Clinica SMED",
+      "Description": "A secure digital health records app with OCR scan and report uploads. Integrated health report management with role-based authentication. Strong use of OOP principles and modular folder structure.",
+      "link": "https://play.google.com/store/apps/details?id=com.duckma.smedpro",
+      "Technologies": ["Flutter", "Clean Architecture", "Firebase"]
+    }
+  ],
+
+  "OtherProjects.Title": "More Projects",
+  "OtherProjects.Projects": [
+    {
+      "Title": "Cherry FLFM App",
+      "Description": "Friendship and dating app for sapphics. Created a diverse, inclusive, and safe space for sapphics to find companionship and community. Features comprehensive user management and matching system.",
+      "Technologies": ["Flutter", "Firebase", "Clean Architecture"]
+    },
+    {
+      "Title": "Translangua",
+      "Description": "Language translation support app with OCR, image-to-text, and multi-lingual support. Implemented advanced text recognition and translation features.",
+      "link": "https://apps.apple.com/us/app/translangua/id6447524525",
+      "Technologies": ["Flutter", "OCR", "Firebase", "Clean Architecture"]
+    },
+    {
+      "Title": "Etax Web Application",
+      "Description": "Built a responsive web platform for online taxation system with modular forms and dynamic validation for Kenyan citizens. Implemented hassle-free tax filing for individuals and businesses.",
+      "Technologies": ["Angular", "TypeScript", "REST APIs"]
+    },
+    {
+      "Title": "React Native WhatsApp UI Clone",
+      "Description": "Currently building chat UI clone to expand cross-platform knowledge. Implementing navigation, API integration, and local storage features.",
+      "Technologies": ["React Native", "Expo", "TypeScript"]
+    }
+  ],
+
+  "Contact.Pretitle": "And... Now?",
+  "Contact.Title": "Say Hi!",
+  "Contact.Content": "I will be glad to hear from you if you want to discuss new opportunities. Write to me, and I will respond as soon as I see your message.",
+  "Contact.Btn": "Contact Me"
+}
